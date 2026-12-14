@@ -3,85 +3,84 @@ title: Home
 description: Pueblo's Church, the English ministry of La Iglesia del Pueblo in Pasadena, Texas. Join us {{ svc.english.day_en }} at {{ svc.english.time_en }}. Come with us and we will treat you well.
 nav: inicio
 -->
-<section class="board" aria-labelledby="home-title">
-  <div class="container board__grid">
-    <div>
-      <h1 id="home-title" class="board__title">Come with us and we will treat you well.</h1>
-      <p class="board__lead">Ordinary people serving an extraordinary God. English service {{ svc.english.day_en }} at {{ svc.english.time_en }}.</p>
-      <div class="board__actions">
-        <a class="btn btn--primary btn--lg" href="/en/visit/">Plan your visit</a>
-        <a class="btn btn--ghost btn--lg" href="/en/sermons/">Watch the latest message</a>
+<section class="cover" aria-labelledby="home-title">
+  <picture class="cover__media"><source srcset="/assets/img/fotos/alabanza-escenario.webp" type="image/webp"><img src="/assets/img/fotos/alabanza-escenario.jpg" alt="The worship team on stage, facing the congregation" width="1660" height="1080" fetchpriority="high"></picture>
+  <div class="container">
+    <h1 id="home-title" class="cover__title">Come with us and we will treat you well.</h1>
+    <p class="cover__lead">English service {{ svc.english.day_en }} at {{ svc.english.time_en }}.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="services-title">
+  <div class="container split">
+    <div class="collage">
+      <picture><source srcset="/assets/img/fotos/coro-piano.webp" type="image/webp"><img src="/assets/img/fotos/coro-piano.jpg" alt="A singer and the musicians of the worship team" width="900" height="814" loading="lazy"></picture>
+      <picture><source srcset="/assets/img/fotos/musicos.webp" type="image/webp"><img src="/assets/img/fotos/musicos.jpg" alt="A singer with the bass player and the trombonist" width="900" height="667" loading="lazy"></picture>
+      <picture><source srcset="/assets/img/fotos/cantantes.webp" type="image/webp"><img src="/assets/img/fotos/cantantes.jpg" alt="The singers of the worship team" width="900" height="546" loading="lazy"></picture>
+    </div>
+    <div class="split__text">
+      <h2 id="services-title" class="split__title">Services</h2>
+      <p>Come as you are. Join us for an engaging time of praise and worship and an in-depth study of the Bible.</p>
+      {{ services:week }}
+      <p class="split__facts"><span><strong>Address:</strong> {{ site.address.street }}, {{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</span></p>
+      <div class="btn-stack">
+        <a class="btn" href="/en/visit/">Plan your visit</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">Get directions</a>
       </div>
     </div>
-    <aside class="week-plate" aria-labelledby="times-title">
-      <h2 id="times-title" class="week-plate__title">Service times</h2>
-      {{ services:week }}
-      <p class="week-plate__where"><span>{{ site.address.street }}, {{ site.address.city }}</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">Get directions</a></p>
-    </aside>
   </div>
 </section>
 
-{{ events:next }}
-
-<section class="section section--tint" aria-labelledby="about-title">
-  <div class="container about__grid">
-    <div class="about__media">
-    {{ photo:congregation }}
-    <figure class="photo photo--small">
-      <picture>
-        <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
-        <img src="/assets/img/iglesia-fachada.jpg" alt="Pueblo's Church: the white front and the steeple" width="1024" height="576" loading="lazy">
-      </picture>
-      <figcaption>{{ site.address.street }}, {{ site.address.city }}, Texas.</figcaption>
-    </figure>
-    </div>
-    <div>
-      <h2 id="about-title" class="section__title">Learn about our beliefs and meet our leadership</h2>
-      <ul class="rows">
-        <li><a class="row-link" href="/en/history/"><h3>History</h3><p>From a small church on Shaver Street in 1981 to our English ministry, started in 2014.</p></a></li>
-        <li><a class="row-link" href="/en/what-we-believe/"><h3>What We Believe</h3><p>The Bible, God, Jesus Christ, the Holy Spirit and the Church.</p></a></li>
-        <li><a class="row-link" href="/en/pastors/"><h3>Pastors</h3><p>Meet Pastor Ruben Villarreal and Pastor Roberto Ruben Villarreal.</p></a></li>
-        <li><a class="row-link" href="/en/creed/"><h3>Creed</h3><p>The Apostles’ Creed: what we confess together.</p></a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section--dark" aria-labelledby="sermon-title">
+<section class="band" aria-labelledby="motto-title">
+  <picture class="band__media"><source srcset="/assets/img/fotos/alabanza-congregacion.webp" type="image/webp"><img src="/assets/img/fotos/alabanza-congregacion.jpg" alt="" width="1660" height="850" loading="lazy"></picture>
   <div class="container">
-    <header class="section__header section__header--row">
-      <h2 id="sermon-title" class="section__title">Hear the Word</h2>
-      <a class="link-arrow" href="/en/sermons/">All sermons</a>
-    </header>
-    {{ featured:sermons_en }}
-    <p class="word__other">Prefer Spanish? <a class="link-arrow" href="/sermones/" hreflang="es" lang="es">Sermones en español</a></p>
+    <h2 id="motto-title" class="band__title">Ordinary people serving an extraordinary God.</h2>
   </div>
 </section>
 
-<section class="section" aria-labelledby="ministries-title">
+<section class="section" aria-labelledby="about-title">
+  <div class="container split">
+    <figure class="photo split__photo">
+      <img src="/assets/img/pastor-ruben-villarreal.jpg" alt="Pastor Ruben Villarreal with his family" width="600" height="600" loading="lazy">
+    </figure>
+    <div class="split__text">
+      <h2 id="about-title" class="split__title">Learn about our beliefs and meet our leadership</h2>
+      <p>From a small church on Shaver Street in 1981 to our English ministry, started in 2014.</p>
+      <div class="btn-stack"><a class="btn" href="/en/history/">History</a><a class="btn" href="/en/what-we-believe/">What we believe</a><a class="btn" href="/en/pastors/">Pastors</a><a class="btn" href="/en/creed/">Creed</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="word-title">
+  <div class="container split split--reverse">
+    <div>
+      {{ featured:sermons_en }}
+    </div>
+    <div class="split__text">
+      <h2 id="word-title" class="split__title">Hear the Word</h2>
+      <p>The latest message from our services, on video.</p>
+      <div class="btn-stack"><a class="btn" href="/en/sermons/">All sermons</a></div>
+      <p class="word__other">Prefer Spanish? <a href="/sermones/" hreflang="es" lang="es">Sermones en español</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ministries-title">
+  <picture class="band__media"><source srcset="/assets/img/fotos/alabanza-banda.webp" type="image/webp"><img src="/assets/img/fotos/alabanza-banda.jpg" alt="" width="1660" height="683" loading="lazy"></picture>
+  <div class="container">
+    <h2 id="ministries-title" class="band__title">Taking the Good News beyond our walls</h2>
+    <p class="band__text">Pueblo’s Royal Christian School since 1999, Radio Aleluya since 2001 and Aleluya TV, channel 30.1, since 2012.</p>
+    <div class="btn-stack"><a class="btn" href="/en/ministries/">Ministries</a></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="events-title">
   <div class="container">
     <header class="section__header">
-      <h2 id="ministries-title" class="section__title">Taking the Good News beyond our walls</h2>
+      <h2 id="events-title" class="section__title">Upcoming events</h2>
+      <p>What's coming up at our church.</p>
+      <div class="btn-stack"><a class="btn" href="/en/events/">All events</a></div>
     </header>
-    <ul class="reach">
-      <li>
-        <div class="reach__logo"><img src="/assets/img/logo-prcs.jpg" alt="" width="300" height="300" loading="lazy"></div>
-        <h3>Pueblo’s Royal Christian School</h3>
-        <p>Founded in 1999 by Pastor Roberto Ruben Villarreal.</p>
-        <a class="link-arrow" href="/en/ministries/#school">The school</a>
-      </li>
-      <li>
-        <div class="reach__logo reach__logo--wide"><img src="/assets/img/logo-radio-aleluya.png" alt="" width="640" height="83" loading="lazy"></div>
-        <h3>Radio Aleluya</h3>
-        <p>On the air since March 2001, 24 hours a day, 7 days a week.</p>
-        <a class="link-arrow" href="/en/ministries/#radio">The radio station</a>
-      </li>
-      <li>
-        <div class="reach__logo reach__logo--wide"><img src="/assets/img/logo-aleluya-tv.png" alt="" width="640" height="93" loading="lazy"></div>
-        <h3>Aleluya TV, channel 30.1</h3>
-        <p>Broadcasting since January 1, 2012, 24 hours a day.</p>
-        <a class="link-arrow" href="/en/ministries/#tv">The TV channel</a>
-      </li>
-    </ul>
+    {{ events:cols }}
   </div>
 </section>

@@ -19,6 +19,8 @@ Template syntax (deliberately tiny):
   {{ services:compact }}        service times, compact (footer)
   {{ events }}                  upcoming special events from data/events.json
   {{ photo:congregation }}      labelled empty frame for a photo still to come (data/photo-slots.json)
+  {{ announcement }}             bar above the header with the schedule changes from data/events.json
+  {{ events:cols }}             the next three events in columns (home page)
   {{ events:next }}             home-page section for the next event (with its flyer); empty when none
 
 Fill-in blanks: in data text, [[what goes here]] renders as a marked blank (for facts the
@@ -396,6 +398,50 @@ def render_events(events: list, lang: str) -> str:
             f'<p class="events__empty" data-events-empty{hidden}>{esc(t["empty"])}</p></div>')
 
 
+ANNOUNCE_CLOSE = {"es": "Cerrar aviso", "en": "Close notice"}
+
+
+def render_announcement(notes: list, lang: str) -> str:
+    """A thin bar above the header for holiday times or a cancelled service. Empty when none."""
+    mine = [n for n in notes if n["audience"] in (lang, "both")]
+    if not mine:
+        return ""
+    until = min(n["until"] for n in mine).astimezone(timezone.utc).isoformat()
+    text_html = " ".join(f"<span>{text(n['text'], lang)}</span>" for n in mine)
+    return (f'<div class="announce" role="region" aria-label="{"Aviso" if lang == "es" else "Notice"}" '
+            f'data-expires="{esc(until)}" data-announce><p>{text_html}</p>'
+            f'<button class="announce__close" type="button" data-announce-close hidden>'
+            f'<span aria-hidden="true">×</span><span class="visually-hidden">{ANNOUNCE_CLOSE[lang]}</span></button></div>')
+
+
+def render_event_cols(events: list, lang: str) -> str:
+    """Up to three upcoming events side by side, the way a notice board lists them."""
+    t = EVENT_TEXT[lang]
+    cols = []
+    for e in events_for(events, lang)[:3]:
+        e = {**e, "draft": bool(e.get("draft"))}
+        stamp = "" if e["draft"] else f' data-end="{esc(e["end"].astimezone(timezone.utc).isoformat())}"'
+        parts = [f'<li class="event-col event"{stamp}>']
+        if e.get("image"):
+            parts.append(event_flyer(e, lang, "event-col__flyer"))
+        parts.append(f'<h3 class="event-col__title">{text(e["title"], lang)}</h3>')
+        if pick(e.get("description"), lang):
+            parts.append(f'<p>{text(e["description"], lang)}</p>')
+        label = {"es": ("Fecha", "Lugar"), "en": ("When", "Where")}[lang]
+        parts.append(f'<p><strong>{label[0]}:</strong> {event_when(e, lang)}</p>')
+        if e.get("location"):
+            parts.append(f'<p><strong>{label[1]}:</strong> {text(e["location"], lang)}</p>')
+        links = event_links(e, lang)
+        if links:
+            parts.append(f'<p class="event__links">{links}</p>')
+        parts.append("</li>")
+        cols.append("".join(parts))
+    hidden = " hidden" if cols else ""
+    listing = f'<ul class="event-cols">{"".join(cols)}</ul>' if cols else ""
+    return (f'<div class="events" data-events>{listing}'
+            f'<p class="events__empty" data-events-empty{hidden}>{esc(t["empty"])}</p></div>')
+
+
 NEXT_TEXT = {
     "es": {"title": "Próximo evento", "all": "Todos los eventos"},
     "en": {"title": "Coming up", "all": "All events"},
@@ -516,7 +562,11 @@ def render(text: str, ctx: dict, partials: dict, depth: int = 0) -> str:
         if kind == "featured" and len(parts) in (2, 3):
             return render_featured(ctx["media"], parts[1], parts[2:] == ["eager"], ctx["page"]["lang"])
         if name == "services:week":
-            return render_week(ctx["site"], ctx["page"]["lang"], ctx["schedule_changes"])
+            return render_week(ctx["site"], ctx["page"]["lang"])
+        if name == "announcement":
+            return render_announcement(ctx["schedule_changes"], ctx["page"]["lang"])
+        if name == "events:cols":
+            return render_event_cols(ctx["events"], ctx["page"]["lang"])
         if name == "events:next":
             return render_next_event(ctx["events"], ctx["page"]["lang"])
         if kind == "photo" and len(parts) == 2:

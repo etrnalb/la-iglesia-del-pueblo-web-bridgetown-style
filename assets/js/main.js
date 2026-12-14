@@ -20,9 +20,31 @@
   /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
-  var desktop = window.matchMedia("(min-width: 960px)");
 
   var subToggles = document.querySelectorAll("[data-sub-toggle]");
+  var header = document.querySelector("[data-header]");
+
+  /* ---------- Header: clear over the opening photo, solid once the page scrolls ---------- */
+  if (header) {
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 40); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------- Announcement bar: can be closed for this visit ---------- */
+  var announce = document.querySelector("[data-announce]");
+  if (announce) {
+    var key = "announce:" + announce.textContent.trim().slice(0, 80);
+    var closeBtn = announce.querySelector("[data-announce-close]");
+    try { if (sessionStorage.getItem(key)) announce.hidden = true; } catch (err) { /* storage off */ }
+    if (closeBtn) {
+      closeBtn.hidden = false;
+      closeBtn.addEventListener("click", function () {
+        announce.hidden = true;
+        try { sessionStorage.setItem(key, "1"); } catch (err) { /* storage off */ }
+      });
+    }
+  }
 
   function closeSubs() {
     subToggles.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
@@ -33,14 +55,14 @@
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
-    document.body.classList.toggle("nav-open", open && !desktop.matches);
+    document.body.classList.toggle("nav-open", open);
+    if (header) header.classList.toggle("is-open", open);
   }
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       setNav(toggle.getAttribute("aria-expanded") !== "true");
     });
-    desktop.addEventListener("change", function () { setNav(false); });
   }
 
   document.addEventListener("keydown", function (e) {

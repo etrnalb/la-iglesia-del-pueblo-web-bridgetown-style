@@ -17,7 +17,7 @@ Static, Spanish-first website for La Iglesia del Pueblo (Pasadena, TX), with Eng
 - `dist/` is generated — never edit it, never commit it
 
 ## Template tokens
-`{{ site.phone }}` (escaped value) · `{{ svc.english.time }}` (service by key) · `{{ json:site.name }}` (JSON-LD) · `{{> partial }}` · `{{ media:sermones }}` / `{{ media:sermones:6 }}` / `{{ media:sermones:rest }}` · `{{ featured:sermones }}` · `{{ services }}` / `{{ services:compact }}` (language follows the page) · `{{ events }}` / `{{ events:next }}` (home section, empty when no event) · `{{ photo:key }}` (labelled frame for a photo still to come, `data/photo-slots.json`) · `[[label]]` in data text renders a fill-in blank · `{{ svc.english.time_en }}` / `day_en` / `day_label_en`
+`{{ site.phone }}` (escaped value) · `{{ svc.english.time }}` (service by key) · `{{ json:site.name }}` (JSON-LD) · `{{> partial }}` · `{{ media:sermones }}` / `{{ media:sermones:6 }}` / `{{ media:sermones:rest }}` · `{{ featured:sermones }}` · `{{ services }}` / `{{ services:compact }}` (language follows the page) · `{{ announcement }}` (top bar, from `schedule_changes`) · `{{ events:cols }}` (home, three columns) · `{{ events }}` / `{{ events:next }}` (home section, empty when no event) · `{{ photo:key }}` (labelled frame for a photo still to come, `data/photo-slots.json`) · `[[label]]` in data text renders a fill-in blank · `{{ svc.english.time_en }}` / `day_en` / `day_label_en`
 
 ## Rules
 - Mobile first; no horizontal scroll at 360px.

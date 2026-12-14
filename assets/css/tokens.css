@@ -1,20 +1,28 @@
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.1875rem; --text-lg: 1.3125rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-ui: 0.875rem;
+  --text-display: clamp(2.875rem, 4.4vw + 1rem, 5.25rem);
+  --text-display-s: clamp(2.5rem, 3.6vw + 1rem, 4.5rem);
+  --text-section: clamp(2.25rem, 2.6vw + 1rem, 4rem);
+  --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
+  --text-lead: clamp(1.25rem, 0.4vw + 1.1rem, 1.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97.2% 0.012 80); --color-paper-2: oklch(94% 0.016 78); --color-paper-3: oklch(90.5% 0.02 76);
-  --color-ink: oklch(23% 0.03 258); --color-ink-2: oklch(38% 0.03 258); --color-muted: oklch(48% 0.025 258);
-  --color-rule: oklch(86% 0.015 80); --color-rule-strong: oklch(48% 0.025 258);
-  --color-accent: oklch(52% 0.14 36); --color-accent-2: oklch(46% 0.13 36); --color-accent-ink: oklch(97.2% 0.012 80); --color-focus: oklch(52% 0.19 36); --color-focus-paper: oklch(52% 0.19 36);
-  /* Navy field from the logo: the header, the sermon band, the footer and the hero's schedule */
-  --color-field: oklch(22.5% 0.047 254); --color-field-2: oklch(28% 0.05 254); --color-field-ink: oklch(95.5% 0.012 80); --color-field-muted: oklch(80% 0.02 80); --color-field-rule: oklch(36% 0.04 254); --color-field-focus: oklch(82% 0.11 70);
-  --font-display: "Piazzolla", ui-serif, Georgia, serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body); --display-weight: 600;
-  --radius-card: 4px; --radius-input: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.015em; --header-h: 76px;
+  --container: 1280px; --gutter: 64px; --gap-columns: 48px; --section-gap-s: 112px; --section-gap: 144px;
+  --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-toast: 500;
+
+  /* Black and white, nothing else: photographs carry the colour */
+  --color-paper: #ffffff; --color-paper-2: #f3f3f1; --color-paper-3: #e6e6e3;
+  --color-ink: #000000; --color-ink-2: #1f1f1f; --color-muted: #555555;
+  --color-rule: #d9d9d6; --color-rule-strong: #000000;
+  --color-night: #000000; --color-night-2: #161616; --color-night-ink: #ffffff; --color-night-muted: #bdbdbd; --color-night-rule: #3a3a3a;
+  --color-focus: #000000; --color-error: #b3261e;
+
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "EB Garamond", Garamond, "Times New Roman", serif;
+  --display-weight: 700; --tracking-display: -0.02em;
+  --radius: 0; --header-h: 96px;
 }
+@media (max-width: 60rem) { :root { --gutter: 32px; --section-gap-s: 88px; --header-h: 80px; } }
+@media (max-width: 40rem) { :root { --gutter: 22px; --section-gap-s: 64px; --gap-columns: 24px; --header-h: 72px; } }

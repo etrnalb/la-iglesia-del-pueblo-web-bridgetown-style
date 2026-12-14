@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex">  <!-- preview copy: keep it out of search results -->
   <meta name="description" content="{{ page.description }}">
   {{ raw:page.seo }}
-  <meta name="theme-color" content="#0b1d33">
+  <meta name="theme-color" content="#000000">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ page.brand }}">
@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Piazzolla:opsz,wght@8..30,400;8..30,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/js-on.js"></script>
   <script src="/assets/js/main.js" defer></script>
@@ -33,6 +33,7 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido">{{ page.skip }}</a>
+  {{ announcement }}
   {{> header }}
   <main id="contenido" tabindex="-1">
     {{> __content }}

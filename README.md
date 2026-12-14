@@ -1,4 +1,4 @@
-> **Preview copy.** A Hallmark design polish of [la-iglesia-del-pueblo-web](https://github.com/etrnalb/la-iglesia-del-pueblo-web), kept separate so the live site is untouched. Pages carry `noindex`.
+> **Preview copy.** A redesign of [la-iglesia-del-pueblo-web](https://github.com/etrnalb/la-iglesia-del-pueblo-web) in a black-and-white, photo-led style (full-bleed worship photos, bold sans heads, Garamond text), kept separate so the live site and the Hallmark preview are untouched. Pages carry `noindex`.
 
 # La Iglesia del Pueblo — sitio web
 

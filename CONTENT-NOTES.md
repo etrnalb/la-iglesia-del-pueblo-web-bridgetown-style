@@ -27,6 +27,10 @@ This file tracks what still needs the church's input and every wording change ma
 21. **Pueblo's Church logo:** the English pages use the white script logo and the tab icon from puebloschurch.org (added 2026-12-13). Please send the original files if you have them.
 16. **Sermon videos:** the Spanish channel often has 2-3 uploads of the same sermon (Saturday live, Sunday 10 a.m. live, pre-recorded). The site keeps the newest one. Is there a version you prefer to show?
 
+## Fotos de los videos (photos taken from the church's videos)
+
+This design leans on large photographs. Until the church sends real ones, the photos in `assets/img/fotos/` are stills taken from the church's own YouTube worship videos (Abre los Cielos, Clamo a Cristo, Medley Coritos), cropped to remove the lyrics and the channel logo. Please confirm the church is OK using them, and replace them with real photos when possible (landscape, at least 2000 px wide for the full-width bands).
+
 ## Espacios por llenar (fill in the blanks)
 
 The preview marks everything the church still has to send. Blanks in text look like a dashed, tinted phrase; missing photos are dashed frames labelled “Foto pendiente”. When an answer comes in, edit the file named below, rebuild, and the blank disappears.
