@@ -29,7 +29,7 @@ This file tracks what still needs the church's input and every wording change ma
 
 ## Fotos de los videos (photos taken from the church's videos)
 
-This design leans on large photographs. Until the church sends real ones, the photos in `assets/img/fotos/` are stills taken from the church's own YouTube worship videos (Abre los Cielos, Clamo a Cristo, Medley Coritos), cropped to remove the lyrics and the channel logo. Please confirm the church is OK using them, and replace them with real photos when possible (landscape, at least 2000 px wide for the full-width bands).
+This design leans on large photographs. Until the church sends real ones, the photos in `assets/img/fotos/` are stills taken from the church's own YouTube worship videos (Abre los Cielos, Clamo a Cristo, Medley Coritos, and the December 13, 2026 service "El Regalo De Su Paz"), cropped to remove the lyrics and the channel logo. Please confirm the church is OK using them, and replace them with real photos when possible (landscape, at least 2000 px wide for the full-width bands).
 
 ## Espacios por llenar (fill in the blanks)
 
