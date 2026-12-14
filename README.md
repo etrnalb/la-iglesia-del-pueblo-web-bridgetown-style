@@ -1,3 +1,5 @@
+> **Preview copy.** A Hallmark design polish of [la-iglesia-del-pueblo-web](https://github.com/etrnalb/la-iglesia-del-pueblo-web), kept separate so the live site is untouched. Pages carry `noindex`.
+
 # La Iglesia del Pueblo — sitio web
 
 New website for **La Iglesia del Pueblo**, 1600 Pasadena Blvd, Pasadena, TX 77502.

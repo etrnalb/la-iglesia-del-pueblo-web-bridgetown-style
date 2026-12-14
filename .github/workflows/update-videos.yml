@@ -3,8 +3,7 @@ name: Update YouTube videos
 # Checks both church YouTube channels for new uploads, adds them to data/media.json,
 # commits, and publishes the site. Channels: data/site.json → "youtube_channels".
 on:
-  schedule:
-    - cron: "17 */3 * * *"   # every 3 hours (UTC)
+  # Preview copy: no schedule (the main site repo keeps the 3-hourly run). Run by hand if needed.
   workflow_dispatch:
 
 permissions:

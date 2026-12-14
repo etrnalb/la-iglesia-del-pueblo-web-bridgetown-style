@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com data:; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ page.title }} | {{ page.brand }}</title>
+  <meta name="robots" content="noindex">  <!-- preview copy: keep it out of search results -->
   <meta name="description" content="{{ page.description }}">
   {{ raw:page.seo }}
   <meta name="theme-color" content="#0b1d33">
@@ -26,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/js-on.js"></script>
   <script src="/assets/js/main.js" defer></script>
   {{> schema }}
 </head>

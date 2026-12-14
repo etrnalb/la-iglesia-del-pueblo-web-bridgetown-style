@@ -124,7 +124,7 @@ def render_featured(media: dict, key: str, eager: bool) -> str:
         'width="1280" height="720" decoding="async">'
         '<span class="yt-lite__play" aria-hidden="true"></span>'
         "</button>"
-        f'<p class="featured-video__caption"><strong>{title}</strong> · {esc(v.get("speaker", ""))}</p>'
+        f'<p class="featured-video__caption"><strong>{title}</strong><br>{esc(v.get("speaker", ""))}</p>'
         "</div>"
     )
 
@@ -138,7 +138,7 @@ def render_services(site: dict, compact: bool, page_lang: str = "es") -> str:
             day, time, name = s["day"], s["time"], s["name"]
             lang = ' lang="en"' if s.get("lang") == "en" else ""
         if compact:
-            rows.append(f"<li>{esc(day)} {esc(time)} · <span{lang}>{esc(name)}</span></li>")
+            rows.append(f'<li><span class="services-compact__time">{esc(day)} {esc(time)}</span> <span{lang}>{esc(name)}</span></li>')
         else:
             rows.append(
                 '<li class="service">'
