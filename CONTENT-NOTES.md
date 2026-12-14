@@ -81,7 +81,7 @@ The contact and prayer forms open the visitor's email app with the message fille
 20. **puebloschurch.org:** once the English pages are approved, that domain could point to `/en/` on the new site. OK?
 21. **Pueblo's Church logo:** the English pages use the white script logo and the tab icon from puebloschurch.org (added 2026-12-13). Please send the original files if you have them.
 16. **Sermon videos:** the Spanish channel often has 2-3 uploads of the same sermon (Saturday live, Sunday 10 a.m. live, pre-recorded). The site keeps the newest one. Is there a version you prefer to show?
-22. **Kids, teens and young adults (added 2026-12-14):** the church has a kids' ministry, a teen ministry called **Da Spot**, and **Pueblos Young Adults**. They are now on the Ministries page (Spanish and English) with blanks, and the home page mentions them. For each one please send: a two- or three-line description, ages, day and time, where it meets (room or place), an Instagram or other link if there is one, and a photo (with parents' permission for minors). Does the kids' ministry have its own name? Do Da Spot and Pueblos Young Adults have logos?
+22. **Kids, teens and young adults (added 2026-12-14):** the church has a kids' ministry, a teen ministry called **Da Spot**, and **Pueblos Young Adults**. They are now on the Ministries page (Spanish and English) with blanks, and the home page mentions them. For each one please send: a two- or three-line description, ages, day and time, where it meets (room or place), a photo (with parents' permission for minors). Does the kids' ministry have its own name? Do Da Spot and Pueblos Young Adults have logos? Instagram links were added 2026-12-14 (`ministries` in `data/site.json`): Da Spot → @pueblosyouth (the account is named "Pueblo's Youth"; please confirm that is Da Spot), Pueblos Young Adults → @pyahtx.
 
 ## Fotos de los videos (photos taken from the church's videos)
 
@@ -100,7 +100,7 @@ The preview marks everything the church still has to send. Blanks in text look l
 | Visítanos / Visit | Photo: the main entrance and the parking lot | `entrance` |
 | Historia / History | Old photo of the first church on Shaver Street (1981), if one exists | `shaver` |
 | Ministerios / Ministries | Photos: a Pueblo's Church service, students in class (parents' permission), the Radio Aleluya studio, the Aleluya TV studio or a broadcast | `english`, `school`, `radio`, `tv` |
-| Ministerios / Ministries, "Niños, adolescentes y jóvenes" | Kids' ministry (official name, if any), Da Spot and Pueblos Young Adults: description, ages, day and time, place, Instagram link | `src/pages/ministerios.html` and `src/pages/en/ministries.html`: replace each `[[…]]` with the real text (question 22) |
+| Ministerios / Ministries, "Niños, adolescentes y jóvenes" | Kids' ministry (official name, if any), Da Spot and Pueblos Young Adults: description, ages, day and time, place (Instagram links are in) | `src/pages/ministerios.html` and `src/pages/en/ministries.html`: replace each `[[…]]` with the real text (question 22) |
 
 ## Formularios (forms)
 

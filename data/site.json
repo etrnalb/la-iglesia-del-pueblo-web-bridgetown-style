@@ -129,6 +129,16 @@
       "display_url": "aleluyatv.org",
       "phone": "713-589-1336",
       "phone_href": "+17135891336"
+    },
+    "daspot": {
+      "name": "Da Spot",
+      "instagram": "https://www.instagram.com/pueblosyouth/",
+      "instagram_handle": "@pueblosyouth"
+    },
+    "young_adults": {
+      "name": "Pueblos Young Adults",
+      "instagram": "https://www.instagram.com/pyahtx/",
+      "instagram_handle": "@pyahtx"
     }
   },
   "translations": {
