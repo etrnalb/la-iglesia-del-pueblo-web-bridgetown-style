@@ -3,75 +3,80 @@ title: Home
 description: Pueblo's Church, the English ministry of La Iglesia del Pueblo in Pasadena, Texas. Join us {{ svc.english.day_en }} at {{ svc.english.time_en }}. Come with us and we will treat you well.
 nav: inicio
 -->
-<section class="hero">
-  <picture class="hero__bg">
-    <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
-    <img src="/assets/img/iglesia-fachada.jpg" alt="" width="1024" height="576" fetchpriority="high">
-  </picture>
-  <div class="container hero__content">
-    <h1 class="hero__title">Come with us<br>and we will treat you well.</h1>
-    <p class="hero__lead">Ordinary people serving an extraordinary God. English service {{ svc.english.day_en }} at {{ svc.english.time_en }}.</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary btn--lg" href="/en/visit/">Plan your visit</a>
-      <a class="btn btn--ghost btn--lg" href="/en/sermons/">Watch the latest message</a>
+<section class="board" aria-labelledby="home-title">
+  <div class="container board__grid">
+    <div>
+      <h1 id="home-title" class="board__title">Come with us and we will treat you well.</h1>
+      <p class="board__lead">Ordinary people serving an extraordinary God. English service {{ svc.english.day_en }} at {{ svc.english.time_en }}.</p>
+      <div class="board__actions">
+        <a class="btn btn--primary btn--lg" href="/en/visit/">Plan your visit</a>
+        <a class="btn btn--ghost btn--lg" href="/en/sermons/">Watch the latest message</a>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="times-band" aria-labelledby="times-title">
-  <div class="container times-band__inner">
-    <h2 id="times-title" class="times-band__title">Service times</h2>
-    {{ services }}
+    <aside class="week-plate" aria-labelledby="times-title">
+      <h2 id="times-title" class="week-plate__title">Service times</h2>
+      {{ services:week }}
+      <p class="week-plate__where"><span>{{ site.address.street }}, {{ site.address.city }}</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">Get directions</a></p>
+    </aside>
   </div>
 </section>
 
 <section class="section section--tint" aria-labelledby="about-title">
-  <div class="container">
-    <header class="section__header">
+  <div class="container about__grid">
+    <figure class="photo photo--tall">
+      <picture>
+        <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
+        <img src="/assets/img/iglesia-fachada.jpg" alt="Pueblo's Church: the white front and the steeple" width="1024" height="576" loading="lazy">
+      </picture>
+      <figcaption>{{ site.address.street }}, {{ site.address.city }}, Texas.</figcaption>
+    </figure>
+    <div>
       <h2 id="about-title" class="section__title">Learn about our beliefs and meet our leadership</h2>
-    </header>
-    <div class="card-grid">
-      <a class="card card--link" href="/en/history/">
-        <h3 class="card__title">History</h3>
-        <p>From a small church on Shaver Street in 1981 to our English ministry, started in 2014.</p>
-      </a>
-      <a class="card card--link" href="/en/what-we-believe/">
-        <h3 class="card__title">What We Believe</h3>
-        <p>The Bible, God, Jesus Christ, the Holy Spirit and the Church.</p>
-      </a>
-      <a class="card card--link" href="/en/pastors/">
-        <h3 class="card__title">Pastors</h3>
-        <p>Meet Pastor Ruben Villarreal and Pastor Roberto Ruben Villarreal.</p>
-      </a>
-      <a class="card card--link" href="/en/creed/">
-        <h3 class="card__title">Creed</h3>
-        <p>The Apostles' Creed: what we confess together.</p>
-      </a>
+      <ul class="rows">
+        <li><a class="row-link" href="/en/history/"><h3>History</h3><p>From a small church on Shaver Street in 1981 to our English ministry, started in 2014.</p></a></li>
+        <li><a class="row-link" href="/en/what-we-believe/"><h3>What We Believe</h3><p>The Bible, God, Jesus Christ, the Holy Spirit and the Church.</p></a></li>
+        <li><a class="row-link" href="/en/pastors/"><h3>Pastors</h3><p>Meet Pastor Ruben Villarreal and Pastor Roberto Ruben Villarreal.</p></a></li>
+        <li><a class="row-link" href="/en/creed/"><h3>Creed</h3><p>The Apostles’ Creed: what we confess together.</p></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="sermon-title">
+<section class="section section--dark" aria-labelledby="sermon-title">
   <div class="container">
     <header class="section__header section__header--row">
-      <div>
-        <h2 id="sermon-title" class="section__title">Hear the Word</h2>
-      </div>
+      <h2 id="sermon-title" class="section__title">Hear the Word</h2>
       <a class="link-arrow" href="/en/sermons/">All sermons</a>
     </header>
     {{ featured:sermons_en }}
+    <p class="word__other">Prefer Spanish? <a class="link-arrow" href="/sermones/" hreflang="es" lang="es">Sermones en español</a></p>
   </div>
 </section>
 
-<section class="section section--dark" aria-labelledby="ministries-title">
+<section class="section" aria-labelledby="ministries-title">
   <div class="container">
     <header class="section__header">
       <h2 id="ministries-title" class="section__title">Taking the Good News beyond our walls</h2>
     </header>
-    <div class="ministry-strip">
-      <a class="ministry-strip__item" href="/en/ministries/#school"><img src="/assets/img/logo-prcs.jpg" alt="Pueblo's Royal Christian School" width="300" height="300" loading="lazy"></a>
-      <a class="ministry-strip__item ministry-strip__item--wide" href="/en/ministries/#radio"><img src="/assets/img/logo-radio-aleluya.png" alt="Radio Aleluya" width="640" height="83" loading="lazy"></a>
-      <a class="ministry-strip__item ministry-strip__item--wide" href="/en/ministries/#tv"><img src="/assets/img/logo-aleluya-tv.png" alt="Aleluya TV" width="640" height="93" loading="lazy"></a>
-    </div>
+    <ul class="reach">
+      <li>
+        <div class="reach__logo"><img src="/assets/img/logo-prcs.jpg" alt="" width="300" height="300" loading="lazy"></div>
+        <h3>Pueblo’s Royal Christian School</h3>
+        <p>Founded in 1999 by Pastor Roberto Ruben Villarreal.</p>
+        <a class="link-arrow" href="/en/ministries/#school">The school</a>
+      </li>
+      <li>
+        <div class="reach__logo reach__logo--wide"><img src="/assets/img/logo-radio-aleluya.png" alt="" width="640" height="83" loading="lazy"></div>
+        <h3>Radio Aleluya</h3>
+        <p>On the air since March 2001, 24 hours a day, 7 days a week.</p>
+        <a class="link-arrow" href="/en/ministries/#radio">The radio station</a>
+      </li>
+      <li>
+        <div class="reach__logo reach__logo--wide"><img src="/assets/img/logo-aleluya-tv.png" alt="" width="640" height="93" loading="lazy"></div>
+        <h3>Aleluya TV, channel 30.1</h3>
+        <p>Broadcasting since January 1, 2012, 24 hours a day.</p>
+        <a class="link-arrow" href="/en/ministries/#tv">The TV channel</a>
+      </li>
+    </ul>
   </div>
 </section>

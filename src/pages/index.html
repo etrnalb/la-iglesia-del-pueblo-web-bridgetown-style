@@ -3,75 +3,80 @@ title: Inicio
 description: La Iglesia del Pueblo en Pasadena, Texas. Servicios en español los sábados y domingos, y en inglés los {{ svc.english.days }} a las {{ svc.english.time }} Ven con nosotros y te haremos bien.
 nav: inicio
 -->
-<section class="hero">
-  <picture class="hero__bg">
-    <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
-    <img src="/assets/img/iglesia-fachada.jpg" alt="" width="1024" height="576" fetchpriority="high">
-  </picture>
-  <div class="container hero__content">
-    <h1 class="hero__title">Ven con nosotros<br>y te haremos bien.</h1>
-    <p class="hero__lead">Personas comunes y corrientes sirviendo a un Dios extraordinario.</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary btn--lg" href="/visitanos/">Planea tu visita</a>
-      <a class="btn btn--ghost btn--lg" href="/sermones/">Ver último mensaje</a>
+<section class="board" aria-labelledby="inicio-titulo">
+  <div class="container board__grid">
+    <div>
+      <h1 id="inicio-titulo" class="board__title">Ven con nosotros y te haremos bien.</h1>
+      <p class="board__lead">Personas comunes y corrientes sirviendo a un Dios extraordinario.</p>
+      <div class="board__actions">
+        <a class="btn btn--primary btn--lg" href="/visitanos/">Planea tu visita</a>
+        <a class="btn btn--ghost btn--lg" href="/sermones/">Ver último mensaje</a>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="times-band" aria-labelledby="horarios-titulo">
-  <div class="container times-band__inner">
-    <h2 id="horarios-titulo" class="times-band__title">Horarios de servicio</h2>
-    {{ services }}
+    <aside class="week-plate" aria-labelledby="horarios-titulo">
+      <h2 id="horarios-titulo" class="week-plate__title">Horarios de servicio</h2>
+      {{ services:week }}
+      <p class="week-plate__where"><span>{{ site.address.street }}, {{ site.address.city }}</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></p>
+    </aside>
   </div>
 </section>
 
 <section class="section section--tint" aria-labelledby="sobre-titulo">
-  <div class="container">
-    <header class="section__header">
+  <div class="container about__grid">
+    <figure class="photo photo--tall">
+      <picture>
+        <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
+        <img src="/assets/img/iglesia-fachada.jpg" alt="La Iglesia del Pueblo: la fachada blanca y el campanario" width="1024" height="576" loading="lazy">
+      </picture>
+      <figcaption>{{ site.address.street }}, {{ site.address.city }}, Texas.</figcaption>
+    </figure>
+    <div>
       <h2 id="sobre-titulo" class="section__title">Conozca nuestras creencias y nuestro liderazgo</h2>
-    </header>
-    <div class="card-grid">
-      <a class="card card--link" href="/historia/">
-        <h3 class="card__title">Historia</h3>
-        <p>De una pequeña iglesia en Shaver Street en 1981, conocida como “la cajita de mechas”, a una casa de adoración junto a la autopista 225.</p>
-      </a>
-      <a class="card card--link" href="/lo-que-creemos/">
-        <h3 class="card__title">Lo que creemos</h3>
-        <p>La Biblia, Dios, Jesucristo, el Espíritu Santo y la Iglesia.</p>
-      </a>
-      <a class="card card--link" href="/pastores/">
-        <h3 class="card__title">Pastores</h3>
-        <p>Conoce al Pastor Ruben Villarreal y al Pastor Roberto Ruben Villarreal.</p>
-      </a>
-      <a class="card card--link" href="/credo/">
-        <h3 class="card__title">Credo</h3>
-        <p>El Credo de los Apóstoles: lo que confesamos juntos.</p>
-      </a>
+      <ul class="rows">
+        <li><a class="row-link" href="/historia/"><h3>Historia</h3><p>De una pequeña iglesia en Shaver Street en 1981, conocida como “la cajita de mechas”, a una casa de adoración junto a la autopista 225.</p></a></li>
+        <li><a class="row-link" href="/lo-que-creemos/"><h3>Lo que creemos</h3><p>La Biblia, Dios, Jesucristo, el Espíritu Santo y la Iglesia.</p></a></li>
+        <li><a class="row-link" href="/pastores/"><h3>Pastores</h3><p>Conoce al Pastor Ruben Villarreal y al Pastor Roberto Ruben Villarreal.</p></a></li>
+        <li><a class="row-link" href="/credo/"><h3>Credo</h3><p>El Credo de los Apóstoles: lo que confesamos juntos.</p></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="sermon-titulo">
+<section class="section section--dark" aria-labelledby="sermon-titulo">
   <div class="container">
     <header class="section__header section__header--row">
-      <div>
-        <h2 id="sermon-titulo" class="section__title">Escucha la Palabra</h2>
-      </div>
+      <h2 id="sermon-titulo" class="section__title">Escucha la Palabra</h2>
       <a class="link-arrow" href="/sermones/">Todos los sermones</a>
     </header>
     {{ featured:sermones }}
+    <p class="word__other">¿Prefieres inglés? <a class="link-arrow" href="/en/sermons/" hreflang="en" lang="en">Sermons in English</a></p>
   </div>
 </section>
 
-<section class="section section--dark" aria-labelledby="ministerios-titulo">
+<section class="section" aria-labelledby="ministerios-titulo">
   <div class="container">
     <header class="section__header">
       <h2 id="ministerios-titulo" class="section__title">Llevando la Buena Nueva más allá de nuestras paredes</h2>
     </header>
-    <div class="ministry-strip">
-      <a class="ministry-strip__item" href="/ministerios/#escuela"><img src="/assets/img/logo-prcs.jpg" alt="Escuela Cristiana Real de Pueblo" width="300" height="300" loading="lazy"></a>
-      <a class="ministry-strip__item ministry-strip__item--wide" href="/ministerios/#radio"><img src="/assets/img/logo-radio-aleluya.png" alt="Radio Aleluya" width="640" height="83" loading="lazy"></a>
-      <a class="ministry-strip__item ministry-strip__item--wide" href="/ministerios/#tv"><img src="/assets/img/logo-aleluya-tv.png" alt="Aleluya TV" width="640" height="93" loading="lazy"></a>
-    </div>
+    <ul class="reach">
+      <li>
+        <div class="reach__logo"><img src="/assets/img/logo-prcs.jpg" alt="" width="300" height="300" loading="lazy"></div>
+        <h3>Escuela Cristiana Real de Pueblo</h3>
+        <p>Fundada en 1999 por el pastor Roberto Ruben Villarreal.</p>
+        <a class="link-arrow" href="/ministerios/#escuela">La escuela</a>
+      </li>
+      <li>
+        <div class="reach__logo reach__logo--wide"><img src="/assets/img/logo-radio-aleluya.png" alt="" width="640" height="83" loading="lazy"></div>
+        <h3>Radio Aleluya</h3>
+        <p>Al aire desde marzo de 2001, las 24 horas del día, los 7 días de la semana.</p>
+        <a class="link-arrow" href="/ministerios/#radio">La radio</a>
+      </li>
+      <li>
+        <div class="reach__logo reach__logo--wide"><img src="/assets/img/logo-aleluya-tv.png" alt="" width="640" height="93" loading="lazy"></div>
+        <h3>Aleluya TV, canal 30.1</h3>
+        <p>En transmisión desde el 1 de enero de 2012, las 24 horas del día.</p>
+        <a class="link-arrow" href="/ministerios/#tv">La televisión</a>
+      </li>
+    </ul>
   </div>
 </section>

@@ -14,6 +14,7 @@ Template syntax (deliberately tiny):
   {{ media:sermones:rest }}     all but the first (when the first is shown as featured)
   {{ featured:sermones }}       large player for the newest video (lazy-loaded)
   {{ featured:sermones:eager }} same, for when it is at the top of the page
+  {{ services:week }}           service times grouped by day (home page opening)
   {{ services }}                service-times list (in the page's language)
   {{ services:compact }}        service times, compact (footer)
   {{ events }}                  upcoming special events from data/events.json
@@ -109,24 +110,57 @@ def render_grid(items: list) -> str:
     return f'<div class="video-grid">\n{cards}\n</div>'
 
 
-def render_featured(media: dict, key: str, eager: bool) -> str:
+def long_date(iso: str, lang: str) -> str:
+    """'2026-12-13' -> '13 de diciembre de 2026' / 'December 13, 2026' ('' if missing or malformed)."""
+    try:
+        d = datetime.strptime(iso, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return ""
+    month = MONTHS[lang][d.month - 1]
+    return f"{d.day} de {month} de {d.year}" if lang == "es" else f"{month} {d.day}, {d.year}"
+
+
+def render_featured(media: dict, key: str, eager: bool, lang: str = "es") -> str:
     items = media_list(media, key)
     if not items:
         return ""
     v = items[0]
     vid, title = esc(v["id"]), esc(v["title"])
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    play = "Play" if lang == "en" else "Reproducir"
+    date = long_date(v.get("date", ""), lang)
+    when = f'<time datetime="{esc(v["date"])}">{esc(date)}</time>' if date else ""
     return (
         '<div class="featured-video">'
         f'<button class="yt-lite yt-lite--featured" type="button" data-yt="{vid}" '
-        f'data-title="{title}" aria-label="Reproducir: {title}">'
+        f'data-title="{title}" aria-label="{play}: {title}">'
         f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="" {loading} '
         'width="1280" height="720" decoding="async">'
         '<span class="yt-lite__play" aria-hidden="true"></span>'
         "</button>"
-        f'<p class="featured-video__caption"><strong>{title}</strong><br>{esc(v.get("speaker", ""))}</p>'
+        f'<p class="featured-video__caption"><strong>{title}</strong>'
+        f'<span>{esc(v.get("speaker", ""))}</span>{when}</p>'
         "</div>"
     )
+
+
+def render_week(site: dict, page_lang: str = "es") -> str:
+    """Service times grouped by day, for the home page's opening."""
+    days: dict = {}
+    for s in site["services"]:
+        if page_lang == "en":
+            day, time, name, lang = s["day_label_en"], s["time_en"], s["name_en"], ""
+        else:
+            day, time, name = s["day"], s["time"], s["name"]
+            lang = ' lang="en"' if s.get("lang") == "en" else ""
+        days.setdefault(day, []).append(
+            f'<li><span class="week__time">{esc(time)}</span> <span class="week__name"{lang}>{esc(name)}</span></li>'
+        )
+    groups = "".join(
+        f'<div class="week__day"><h3 class="week__dayname">{esc(day)}</h3><ul>{"".join(rows)}</ul></div>'
+        for day, rows in days.items()
+    )
+    return f'<div class="week">{groups}</div>'
 
 
 def render_services(site: dict, compact: bool, page_lang: str = "es") -> str:
@@ -351,7 +385,9 @@ def render(text: str, ctx: dict, partials: dict, depth: int = 0) -> str:
                     raise TemplateError(f"bad option in {m.group(0)}")
             return render_grid(items)
         if kind == "featured" and len(parts) in (2, 3):
-            return render_featured(ctx["media"], parts[1], parts[2:] == ["eager"])
+            return render_featured(ctx["media"], parts[1], parts[2:] == ["eager"], ctx["page"]["lang"])
+        if name == "services:week":
+            return render_week(ctx["site"], ctx["page"]["lang"])
         if name in ("services", "services:compact"):
             return render_services(ctx["site"], name.endswith(":compact"), ctx["page"]["lang"])
         if name == "events":

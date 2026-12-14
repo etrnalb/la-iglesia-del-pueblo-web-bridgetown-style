@@ -2,26 +2,22 @@
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <img src="/assets/img/logo.png" alt="{{ site.name }}" width="640" height="158" loading="lazy">
-      <p>Somos personas comunes y corrientes sirviendo a un Dios extraordinario.</p>
+      <h2 class="visually-hidden">Visítanos</h2>
+      <address>
+        <p class="site-footer__address"><a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</a></p>
+        <p class="site-footer__contact"><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </address>
       <ul class="social" aria-label="Redes sociales">
         <li><a href="{{ site.social.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{{> icon-facebook }}</a></li>
         <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{{> icon-instagram }}</a></li>
         <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{{> icon-youtube }}</a></li>
       </ul>
+      <p class="site-footer__tagline">Somos personas comunes y corrientes sirviendo a un Dios extraordinario.</p>
     </div>
 
     <div>
       <h2 class="site-footer__heading">Horarios</h2>
       {{ services:compact }}
-    </div>
-
-    <div>
-      <h2 class="site-footer__heading">Visítanos</h2>
-      <address>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</a><br>
-        <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a><br>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </address>
     </div>
 
     <div>

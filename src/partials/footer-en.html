@@ -2,26 +2,22 @@
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <img src="/assets/img/logo-pueblos-church.png" alt="{{ site.name_en }}" width="840" height="188" loading="lazy">
-      <p>{{ site.name_en }} is the English ministry of {{ site.name }}. We are ordinary people serving an extraordinary God.</p>
+      <h2 class="visually-hidden">Visit us</h2>
+      <address>
+        <p class="site-footer__address"><a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</a></p>
+        <p class="site-footer__contact"><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </address>
       <ul class="social" aria-label="Social media">
         <li><a href="{{ site.social_en.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{{> icon-facebook }}</a></li>
         <li><a href="{{ site.social_en.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{{> icon-instagram }}</a></li>
         <li><a href="{{ site.social_en.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{{> icon-youtube }}</a></li>
       </ul>
+      <p class="site-footer__tagline">{{ site.name_en }} is the English ministry of {{ site.name }}. We are ordinary people serving an extraordinary God.</p>
     </div>
 
     <div>
       <h2 class="site-footer__heading">Service times</h2>
       {{ services:compact }}
-    </div>
-
-    <div>
-      <h2 class="site-footer__heading">Visit us</h2>
-      <address>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.address.maps_query }}" target="_blank" rel="noopener noreferrer">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</a><br>
-        <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a><br>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </address>
     </div>
 
     <div>
