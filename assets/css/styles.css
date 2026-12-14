@@ -177,7 +177,7 @@ html:not(.js) .site-nav__sub { display: block; }
 
 /* ---------- Inner pages: a black opening band ---------- */
 .page-hero { position: relative; padding-block: calc(var(--header-h) + var(--space-3xl)) var(--space-3xl); background: var(--color-night); overflow: hidden; isolation: isolate; }
-.page-hero__media--right img { object-position: 72% 35%; }
+.page-hero__media--right img { object-position: 61% 30%; }
 .page-hero--photo { min-height: clamp(30rem, 72vh, 44rem); display: grid; align-items: end; }
 .page-hero__title { max-width: 16ch; font-size: var(--text-display-s); color: #fff; }
 .page-hero__lead { margin-top: var(--space-lg); max-width: 44ch; font-size: var(--text-lead); color: #fff; }
