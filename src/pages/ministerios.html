@@ -1,6 +1,6 @@
 <!--
 title: Ministerios
-description: Los ministerios de La Iglesia del Pueblo: Pueblo's Church, la Escuela Cristiana Real de Pueblo, Radio Aleluya y Aleluya TV canal 30.1.
+description: Los ministerios de La Iglesia del Pueblo: niños, adolescentes (Da Spot), Pueblos Young Adults, Pueblo's Church, la Escuela Cristiana Real de Pueblo, Radio Aleluya y Aleluya TV canal 30.1.
 nav: ministerios
 -->
 <section class="page-hero page-hero--photo">
@@ -10,13 +10,42 @@ nav: ministerios
   </div>
 </section>
 
+<section class="section" aria-labelledby="familia-titulo">
+  <div class="container">
+    <div class="section__header">
+      <h2 id="familia-titulo" class="section__title">Niños, adolescentes y jóvenes</h2>
+      <p>Hay un lugar para cada edad en La Iglesia del Pueblo.</p>
+    </div>
+    <ul class="groups">
+      <li class="group" id="ninos">
+        <p class="group__who">Niños</p>
+        <h3 class="group__name">Ministerio de Niños <span class="group__note">[[nombre oficial, si tiene uno]]</span></h3>
+        <p>[[Dos o tres líneas: qué hacen y qué pueden esperar los padres]]</p>
+        <p><strong>Edades:</strong> [[edades]]<br><strong>Cuándo:</strong> [[día y hora]]<br><strong>Dónde:</strong> [[salón o lugar]]</p>
+      </li>
+      <li class="group" id="da-spot">
+        <p class="group__who">Adolescentes</p>
+        <h3 class="group__name">Da Spot</h3>
+        <p>[[Dos o tres líneas: qué hacen y qué pueden esperar los padres]]</p>
+        <p><strong>Edades:</strong> [[edades]]<br><strong>Cuándo:</strong> [[día y hora]]<br><strong>Dónde:</strong> [[salón o lugar]]<br><strong>Instagram:</strong> [[enlace de Instagram, si tiene]]</p>
+      </li>
+      <li class="group" id="jovenes">
+        <p class="group__who">Jóvenes adultos</p>
+        <h3 class="group__name" lang="en">Pueblos Young Adults</h3>
+        <p>[[Dos o tres líneas: qué hacen y quién puede venir]]</p>
+        <p><strong>Edades:</strong> [[edades]]<br><strong>Cuándo:</strong> [[día y hora]]<br><strong>Dónde:</strong> [[salón o lugar]]<br><strong>Instagram:</strong> [[enlace de Instagram, si tiene]]</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section class="section">
   <div class="container ministry-list">
     <article class="ministry" id="puebloschurch">
       <div class="ministry__logo"><img src="/assets/img/pueblos-church-icon.png" alt="Logotipo de Pueblo's Church" width="160" height="160" loading="lazy"></div>
       <div class="ministry__body">
         <h2 class="ministry__name" lang="en">Pueblo's Church</h2>
-        <p>Nuestro ministerio en inglés. Te esperamos los {{ svc.english.days }} a las {{ svc.english.time }}.</p>
+        <p>Nuestro ministerio en inglés. Te esperamos los {{ svc.english.days }} a las {{ svc.english.time }}</p>
         <p class="ministry__links"><a class="link-arrow" href="/en/" hreflang="en">Sitio en inglés</a></p>
         {{ photo:english }}
       </div>

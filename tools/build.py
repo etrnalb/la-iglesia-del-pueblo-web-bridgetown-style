@@ -681,6 +681,7 @@ def main() -> int:
         path = page_path(lang, slug)
         try:
             meta, body = parse_front(page.read_text(encoding="utf-8"))
+            body = blanks(body, lang)  # [[label]] in a page renders a fill-in blank
             base_ctx = {"site": site, "svc": svc}
             meta = {k: render_plain(v, base_ctx) for k, v in meta.items()}
             other_lang = LANG_INFO[lang]["switch_lang"]

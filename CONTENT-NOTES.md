@@ -3,6 +3,61 @@
 Content was copied from https://laiglesiadelpueblo.org on 2026-12-13. The English pages (`/en/`) come from https://puebloschurch.org (copied 2026-12-13).
 This file tracks what still needs the church's input and every wording change made to their text.
 
+## Camino a un 9 de 10 (road to 9 out of 10)
+
+Rating on 2026-12-14: this Bridgetown-style preview is about **7.5/10**; bridgetown.church is about **9/10**. Layout, type and spacing now match Bridgetown closely, and in some ways ours does better: it is shorter (about 6 screens on a computer against 9), service times and directions sit right under the opening photo, the newest sermon video is featured, and the whole site is in two languages. What is left is **content and launch, not design**. Expected effect: real photos and the filled blanks take it to about 8.5; working forms, the church's own web address and the content cleanup take it to 9.
+
+Items in order of impact. "Church" means someone at the church has to answer or send something; "us" means it can be done here once that arrives.
+
+### 1. Real photos (church, then us): the biggest single gain
+
+Today the 10 photos are stills cut from the church's YouTube videos (see "Fotos de los videos" below). They are soft (video is only 1920 px wide) and almost all show the same thing: a stage under blue light. Bridgetown uses sharp, warm photos of people being a church together (kids, conversations, the neighborhood) plus a few daylight street scenes, and that variety is most of why it feels welcoming.
+
+**How to send them:** upload to the GitHub repo in a folder named `fotos-nuevas` (on an iPhone: open the repo in Safari, then Add file, then Upload files), or copy them into that folder on the computer. Each one is then checked face by face at full size (no one caught mid-word or with eyes squeezed shut), cropped for its spot, resized, saved as JPG + WebP, and swapped into both languages.
+
+**What helps most:** daylight, candid photos of people together (greeting at the door, kids' ministry, Da Spot, young adults, a meal); at least 2000 px wide (any recent phone camera is fine); horizontal, except the tall spot in the home grid. Get the church's OK to publish them, and parents' permission for any photo with children.
+
+| Spot | Best kind of photo | Shape | File now |
+|---|---|---|---|
+| Home, opening photo | The whole room: stage and congregation together | Wide | `alabanza-escenario` |
+| Home, grid next to service times (1) | A singer or worship leader, close | Tall | `coro-piano` |
+| Home, grid (2) | A musician, or people greeting each other | Square-ish | `musicos` |
+| Home, grid (3) | Kids, teens or a small group | Square-ish | `percusion` |
+| Home, band under the grid | The congregation during worship | Wide | `alabanza-congregacion` |
+| Home, band by "Ministerios" | Ministries in action: kids, Da Spot, young adults, the school, Radio Aleluya | Wide | `alabanza-banda` |
+| Sermones / Sermons | Pastor Ruben preaching (he should sit right of center; the title goes bottom left) | Wide | `predica-pastor-ruben` |
+| Visítanos / Visit | The building outside, the entrance, people arriving | Wide | `navidad-congregacion` |
+| Ministerios / Ministries | Kids, Da Spot or young adults in action | Wide | `navidad-banda` |
+| Eventos / Events | A past event or a full room | Wide | `navidad-escenario` |
+
+Also wanted (dashed "Foto pendiente" frames today): see the photo rows in "Espacios por llenar" below. One daylight outdoor photo (the building, the neighborhood, Pasadena) would also let us add a light band between the dark stage photos, the way Bridgetown uses Portland street scenes.
+
+### 2. Fill in the blanks (church)
+
+The dashed, tinted phrases on the site are placeholders. While they show, the site reads as a preview. All of them are listed in "Espacios por llenar" below. The most visible:
+- the **next event** and its flyer (home page and Events page);
+- the **Christmas and New Year schedule** (the bar at the top of every page);
+- the **kids' ministry, Da Spot and Pueblos Young Adults** details on the Ministries page (question 22).
+
+### 3. Forms that really send (church decides, then us)
+
+The contact and prayer forms open the visitor's email app with the message filled in. On a phone with no email account set up, nothing happens, which feels broken. The church needs a free account with a form service (Formspree, Basin or similar) **owned by the church**, by someone trusted with prayer requests. Then we connect it, add it to the security policy and run a security review. Details in "Formularios" below; where messages go is questions 6 and 12.
+
+### 4. Launch on the church's own address (church decides, then us)
+
+1. **Pick one design:** the original site (`la-iglesia-del-pueblo-web`), the Hallmark preview, or this Bridgetown-style preview. The chosen one is merged into the main site repo, so there is one site, not three. The church's photos and answers then go straight into the final site.
+2. **Domain:** point `laiglesiadelpueblo.org` at GitHub Pages. Whoever manages the domain adds the DNS records GitHub lists (four A records for the bare domain, and a CNAME for `www` to `etrnalb.github.io`); then we set the custom domain in the repo and turn on HTTPS. The old WordPress links are already mapped to the new pages (`redirects` in `data/site.json`). `puebloschurch.org` can point to `/en/` later (question 20).
+3. **Let search engines in:** remove the `noindex` line from `src/layout.html` (the previews keep it on purpose).
+4. **Automatic videos:** turn the 3-hourly YouTube check back on (`.github/workflows/update-videos.yml`; this preview runs it by hand only).
+5. **Link previews:** replace `assets/img/og-image.jpg` with a real photo so texted and shared links show a good card.
+
+### 5. Content cleanup (church approves)
+
+- **Tú or usted** (question 14): the home page mixes "Ven… te haremos bien" (tú) and "Conozca… su vida" (usted). Pick one and the whole site is made to match.
+- **Wording fixes** (table at the end of this file): about 20 corrections to machine-translated doctrinal text (for example "naturaleza de buceo" to "naturaleza divina"). They are already on the site; please approve or change them.
+- **Logo files** (questions 4 and 21): the logos were copied off the old sites and can look soft on phone screens. Original SVG/AI or high-resolution PNG files fix that.
+- **English pages** (question 19): written new or combined from puebloschurch.org; someone should read them once.
+
 ## Preguntas para la iglesia (questions for the church)
 
 1. ✅ **Answered 2026-12-13: Sunday 12:00 p.m.** **English service time:** the home page says **12:00 p.m.** on Sunday, and the News page says **12:30 p.m.** On puebloschurch.org, the footer says 12:00 p.m., the Calendar page says 12:30 p.m. and Visit Us says "12:30am". The new site uses 12:00 p.m. (edit it in `data/site.json`). Which is right?
@@ -26,6 +81,7 @@ This file tracks what still needs the church's input and every wording change ma
 20. **puebloschurch.org:** once the English pages are approved, that domain could point to `/en/` on the new site. OK?
 21. **Pueblo's Church logo:** the English pages use the white script logo and the tab icon from puebloschurch.org (added 2026-12-13). Please send the original files if you have them.
 16. **Sermon videos:** the Spanish channel often has 2-3 uploads of the same sermon (Saturday live, Sunday 10 a.m. live, pre-recorded). The site keeps the newest one. Is there a version you prefer to show?
+22. **Kids, teens and young adults (added 2026-12-14):** the church has a kids' ministry, a teen ministry called **Da Spot**, and **Pueblos Young Adults**. They are now on the Ministries page (Spanish and English) with blanks, and the home page mentions them. For each one please send: a two- or three-line description, ages, day and time, where it meets (room or place), an Instagram or other link if there is one, and a photo (with parents' permission for minors). Does the kids' ministry have its own name? Do Da Spot and Pueblos Young Adults have logos?
 
 ## Fotos de los videos (photos taken from the church's videos)
 
@@ -44,6 +100,7 @@ The preview marks everything the church still has to send. Blanks in text look l
 | Visítanos / Visit | Photo: the main entrance and the parking lot | `entrance` |
 | Historia / History | Old photo of the first church on Shaver Street (1981), if one exists | `shaver` |
 | Ministerios / Ministries | Photos: a Pueblo's Church service, students in class (parents' permission), the Radio Aleluya studio, the Aleluya TV studio or a broadcast | `english`, `school`, `radio`, `tv` |
+| Ministerios / Ministries, "Niños, adolescentes y jóvenes" | Kids' ministry (official name, if any), Da Spot and Pueblos Young Adults: description, ages, day and time, place, Instagram link | `src/pages/ministerios.html` and `src/pages/en/ministries.html`: replace each `[[…]]` with the real text (question 22) |
 
 ## Formularios (forms)
 
