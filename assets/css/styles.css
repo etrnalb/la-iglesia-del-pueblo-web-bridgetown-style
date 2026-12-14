@@ -177,6 +177,7 @@ html:not(.js) .site-nav__sub { display: block; }
 
 /* ---------- Inner pages: a black opening band ---------- */
 .page-hero { position: relative; padding-block: calc(var(--header-h) + var(--space-3xl)) var(--space-3xl); background: var(--color-night); overflow: hidden; isolation: isolate; }
+.page-hero__media--right img { object-position: 72% 35%; }
 .page-hero--photo { min-height: clamp(30rem, 72vh, 44rem); display: grid; align-items: end; }
 .page-hero__title { max-width: 16ch; font-size: var(--text-display-s); color: #fff; }
 .page-hero__lead { margin-top: var(--space-lg); max-width: 44ch; font-size: var(--text-lead); color: #fff; }
@@ -317,6 +318,7 @@ html:not(.js) .site-nav__sub { display: block; }
 @media (max-width: 40rem) { .event-list .event--flyer { grid-template-columns: 5.5rem minmax(0, 1fr); } .event__flyer { grid-column: 2; max-width: 12rem; } }
 .events__empty { margin: 0; padding: var(--space-xl); background: var(--color-paper-2); }
 .events__empty[hidden] { display: none; }
+.events__weekly { margin-top: var(--space-xl); }
 @media (max-width: 26rem) { .event-list .event { grid-template-columns: 1fr; } .event__date { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: var(--space-xs); } .event__day { font-size: var(--text-xl); } }
 
 .follow { text-align: center; }
@@ -334,7 +336,6 @@ html:not(.js) .site-nav__sub { display: block; }
 .site-footer__grid { display: grid; gap: var(--space-2xl) var(--gap-columns); }
 @media (min-width: 48rem) { .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .site-footer__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 3fr); } }
-.site-footer__tagline { margin-top: var(--space-xl); }
 .site-footer__name { font: 700 var(--text-2xl)/1 var(--font-display); letter-spacing: var(--tracking-display); max-width: 10ch; }
 .site-footer__address { margin-top: var(--space-xl); line-height: 1.35; }
 .site-footer__address a { text-decoration: none; }
@@ -349,7 +350,7 @@ html:not(.js) .site-nav__sub { display: block; }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; }
 .social svg { width: 26px; height: 26px; }
 .social a:hover { opacity: 0.75; }
-.site-footer__tagline { color: var(--color-night-muted); max-width: 32ch; }
+.site-footer__times a { display: inline-flex; align-items: center; min-height: 34px; }
 .site-footer__bottom { margin-top: var(--space-3xl); padding-block: var(--space-lg); border-top: 1px solid var(--color-night-rule); font-size: var(--text-sm); color: var(--color-night-muted); }
 
 /* ---------- Fill-in blanks: facts and photos the church still has to send ---------- */
