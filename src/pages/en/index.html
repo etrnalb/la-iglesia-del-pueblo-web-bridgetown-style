@@ -21,15 +21,20 @@ nav: inicio
   </div>
 </section>
 
+{{ events:next }}
+
 <section class="section section--tint" aria-labelledby="about-title">
   <div class="container about__grid">
-    <figure class="photo photo--tall">
+    <div class="about__media">
+    {{ photo:congregation }}
+    <figure class="photo photo--small">
       <picture>
         <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
         <img src="/assets/img/iglesia-fachada.jpg" alt="Pueblo's Church: the white front and the steeple" width="1024" height="576" loading="lazy">
       </picture>
       <figcaption>{{ site.address.street }}, {{ site.address.city }}, Texas.</figcaption>
     </figure>
+    </div>
     <div>
       <h2 id="about-title" class="section__title">Learn about our beliefs and meet our leadership</h2>
       <ul class="rows">

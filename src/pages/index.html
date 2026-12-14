@@ -21,15 +21,20 @@ nav: inicio
   </div>
 </section>
 
+{{ events:next }}
+
 <section class="section section--tint" aria-labelledby="sobre-titulo">
   <div class="container about__grid">
-    <figure class="photo photo--tall">
+    <div class="about__media">
+    {{ photo:congregation }}
+    <figure class="photo photo--small">
       <picture>
         <source srcset="/assets/img/iglesia-fachada.webp" type="image/webp">
         <img src="/assets/img/iglesia-fachada.jpg" alt="La Iglesia del Pueblo: la fachada blanca y el campanario" width="1024" height="576" loading="lazy">
       </picture>
       <figcaption>{{ site.address.street }}, {{ site.address.city }}, Texas.</figcaption>
     </figure>
+    </div>
     <div>
       <h2 id="sobre-titulo" class="section__title">Conozca nuestras creencias y nuestro liderazgo</h2>
       <ul class="rows">

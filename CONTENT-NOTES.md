@@ -27,6 +27,20 @@ This file tracks what still needs the church's input and every wording change ma
 21. **Pueblo's Church logo:** the English pages use the white script logo and the tab icon from puebloschurch.org (added 2026-12-13). Please send the original files if you have them.
 16. **Sermon videos:** the Spanish channel often has 2-3 uploads of the same sermon (Saturday live, Sunday 10 a.m. live, pre-recorded). The site keeps the newest one. Is there a version you prefer to show?
 
+## Espacios por llenar (fill in the blanks)
+
+The preview marks everything the church still has to send. Blanks in text look like a dashed, tinted phrase; missing photos are dashed frames labelled “Foto pendiente”. When an answer comes in, edit the file named below, rebuild, and the blank disappears.
+
+| Where it shows | What we need | Edit |
+|---|---|---|
+| Home, service times box | Christmas and New Year's schedule: any changed or extra services (dates and times), or “no changes” | `data/events.json` → `schedule_changes` (or delete the entry) |
+| Home “Próximo evento” and the Events page | The next event: name, date, start and end time, place, two or three lines about it, Spanish/English/both | `data/events.json` → replace the `draft` entry with a real one |
+| Same | The event's flyer (portrait, 4:5, the one posted on Facebook works) | save under `assets/img/eventos/`, set `image` and `image_alt` |
+| Home, about section | Photo: the congregation during worship (with permission) | `data/photo-slots.json` `congregation` → replace `{{ photo:congregation }}` in both home pages |
+| Visítanos / Visit | Photo: the main entrance and the parking lot | `entrance` |
+| Historia / History | Old photo of the first church on Shaver Street (1981), if one exists | `shaver` |
+| Ministerios / Ministries | Photos: a Pueblo's Church service, students in class (parents' permission), the Radio Aleluya studio, the Aleluya TV studio or a broadcast | `english`, `school`, `radio`, `tv` |
+
 ## Formularios (forms)
 
 Contact and prayer forms currently open the visitor's email app with the message filled in (no server, nothing stored).

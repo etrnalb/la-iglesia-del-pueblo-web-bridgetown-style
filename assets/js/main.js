@@ -157,12 +157,18 @@
   document.querySelectorAll("[data-events]").forEach(function (box) {
     var now = Date.now();
     var left = 0;
-    box.querySelectorAll("[data-end]").forEach(function (item) {
-      var end = Date.parse(item.getAttribute("data-end"));
+    box.querySelectorAll(".event").forEach(function (item) {
+      var end = Date.parse(item.getAttribute("data-end") || "");
       if (end && end < now) item.hidden = true; else left++;
     });
     var empty = box.querySelector("[data-events-empty]");
     if (empty && !left) empty.hidden = false;
+  });
+
+  /* ---------- Notes and sections with an end date (schedule changes, next event) ---------- */
+  document.querySelectorAll("[data-expires]").forEach(function (el) {
+    var end = Date.parse(el.getAttribute("data-expires"));
+    if (end && end < Date.now()) el.hidden = true;
   });
 
   /* ---------- Media tabs: highlight the section in view ---------- */

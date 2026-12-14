@@ -1,0 +1,82 @@
+{
+  "_comment": "Empty, labelled frames for photos the church still has to send. Use {{ photo:key }} in a page. When a real photo arrives, replace the token with a <figure> and delete the slot.",
+  "slots": {
+    "congregation": {
+      "label": {
+        "es": "La congregación durante la alabanza",
+        "en": "The congregation during worship"
+      },
+      "hint": {
+        "es": "Con permiso de quienes aparecen",
+        "en": "With permission from the people in it"
+      },
+      "class": "photo-slot--tall"
+    },
+    "entrance": {
+      "label": {
+        "es": "La entrada principal y el estacionamiento",
+        "en": "The main entrance and the parking lot"
+      },
+      "hint": {
+        "es": "Para reconocer el lugar al llegar",
+        "en": "So visitors recognize it when they arrive"
+      },
+      "class": "photo-slot--wide"
+    },
+    "shaver": {
+      "label": {
+        "es": "La primera iglesia en Shaver Street, 1981",
+        "en": "The first church on Shaver Street, 1981"
+      },
+      "hint": {
+        "es": "Una foto antigua, si la tienen",
+        "en": "An old photo, if the church has one"
+      },
+      "class": "photo-slot--wide"
+    },
+    "english": {
+      "label": {
+        "es": "Un servicio de Pueblo's Church",
+        "en": "A Pueblo's Church service"
+      },
+      "hint": {
+        "es": "Foto horizontal",
+        "en": "Landscape photo"
+      },
+      "class": "photo-slot--wide"
+    },
+    "school": {
+      "label": {
+        "es": "Estudiantes en clase",
+        "en": "Students in class"
+      },
+      "hint": {
+        "es": "Con permiso de los padres",
+        "en": "With the parents' permission"
+      },
+      "class": "photo-slot--wide"
+    },
+    "radio": {
+      "label": {
+        "es": "El estudio de Radio Aleluya",
+        "en": "The Radio Aleluya studio"
+      },
+      "hint": {
+        "es": "Foto horizontal",
+        "en": "Landscape photo"
+      },
+      "class": "photo-slot--wide"
+    },
+    "tv": {
+      "label": {
+        "es": "El estudio o una transmisión de Aleluya TV",
+        "en": "The Aleluya TV studio or a broadcast"
+      },
+      "hint": {
+        "es": "Foto horizontal",
+        "en": "Landscape photo"
+      },
+      "class": "photo-slot--wide"
+    }
+  }
+}

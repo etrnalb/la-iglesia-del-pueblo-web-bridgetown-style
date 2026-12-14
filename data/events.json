@@ -1,5 +1,5 @@
 {
-  "_comment": "Special events for /eventos/ and /en/events/. Past events are hidden automatically. Times are Houston time (America/Chicago), 24-hour 'YYYY-MM-DDTHH:MM'. 'audience': 'es' (Spanish site only), 'en' (English site only) or 'both'. 'title'/'description' take {\"es\": ..., \"en\": ...}. Weekly services come from data/site.json and don't go here.",
+  "_comment": "Special events for /eventos/ and /en/events/. Past events are hidden automatically. Times are Houston time (America/Chicago), 24-hour 'YYYY-MM-DDTHH:MM'. 'audience': 'es' (Spanish site only), 'en' (English site only) or 'both'. 'title'/'description' take {\"es\": ..., \"en\": ...}. Weekly services come from data/site.json and don't go here. Optional: 'image' (a flyer under /assets/img/eventos/, portrait 4:5 works best) with 'image_alt' describing the flyer; 'url'. 'draft': true makes a placeholder with no date (text may use [[blanks]]); it shows until a real event replaces it. 'schedule_changes' are short notes shown above the home page's service times until 'until' (holiday times, a cancelled service).",
   "_example": {
     "id": "noche-de-alabanza-2027-01",
     "title": {
@@ -13,7 +13,41 @@
       "es": "Una noche de alabanza y adoración para toda la familia.",
       "en": "An evening of praise and worship for the whole family."
     },
-    "audience": "both"
+    "audience": "both",
+    "image": "/assets/img/eventos/noche-de-alabanza.jpg",
+    "image_alt": {
+      "es": "Flyer: Noche de Alabanza, sábado 23 de enero, 7 p.m.",
+      "en": "Flyer: Worship Night, Saturday, January 23, 7 PM"
+    }
   },
-  "events": []
+  "schedule_changes": [
+    {
+      "id": "navidad-2026",
+      "until": "2027-01-02T00:00",
+      "text": {
+        "es": "Navidad y Año Nuevo: [[cambios de horario o servicios especiales]]",
+        "en": "Christmas and New Year's: [[schedule changes or special services]]"
+      },
+      "audience": "both"
+    }
+  ],
+  "events": [
+    {
+      "id": "proximo-evento",
+      "draft": true,
+      "title": {
+        "es": "[[Nombre del evento]]",
+        "en": "[[Event name]]"
+      },
+      "location": {
+        "es": "[[Lugar]]",
+        "en": "[[Place]]"
+      },
+      "description": {
+        "es": "[[Dos o tres líneas: para quién es y qué esperar]]",
+        "en": "[[Two or three lines: who it is for and what to expect]]"
+      },
+      "audience": "both"
+    }
+  ]
 }

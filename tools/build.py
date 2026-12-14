@@ -18,6 +18,11 @@ Template syntax (deliberately tiny):
   {{ services }}                service-times list (in the page's language)
   {{ services:compact }}        service times, compact (footer)
   {{ events }}                  upcoming special events from data/events.json
+  {{ photo:congregation }}      labelled empty frame for a photo still to come (data/photo-slots.json)
+  {{ events:next }}             home-page section for the next event (with its flyer); empty when none
+
+Fill-in blanks: in data text, [[what goes here]] renders as a marked blank (for facts the
+church still has to send). Search the built site for class="blank" to list them.
   {{ json:site.name }}          value as a JSON string literal (for JSON-LD)
 
 Languages: src/pages/*.html is Spanish (served at /slug/), src/pages/en/*.html is English
@@ -67,6 +72,21 @@ class TemplateError(Exception):
 
 def esc(v) -> str:
     return html.escape(str(v), quote=True)
+
+
+BLANK = re.compile(r"\[\[([^\[\]]{1,120})\]\]")
+BLANK_PREFIX = {"es": "Por confirmar: ", "en": "To be confirmed: "}
+
+
+def blanks(escaped: str, lang: str) -> str:
+    """Turn [[label]] in already-escaped text into a visible fill-in blank."""
+    return BLANK.sub(lambda m: f'<span class="blank"><span class="visually-hidden">{BLANK_PREFIX[lang]}</span>'
+                               f'{m.group(1)}</span>', escaped)
+
+
+def text(value, lang: str) -> str:
+    """Escape a data string for the page's language and render its blanks."""
+    return blanks(esc(pick(value, lang)), lang)
 
 
 def lookup(ctx: dict, dotted: str):
@@ -144,8 +164,8 @@ def render_featured(media: dict, key: str, eager: bool, lang: str = "es") -> str
     )
 
 
-def render_week(site: dict, page_lang: str = "es") -> str:
-    """Service times grouped by day, for the home page's opening."""
+def render_week(site: dict, page_lang: str = "es", notes: list | None = None) -> str:
+    """Service times grouped by day, for the home page's opening, after any schedule notes."""
     days: dict = {}
     for s in site["services"]:
         if page_lang == "en":
@@ -160,7 +180,12 @@ def render_week(site: dict, page_lang: str = "es") -> str:
         f'<div class="week__day"><h3 class="week__dayname">{esc(day)}</h3><ul>{"".join(rows)}</ul></div>'
         for day, rows in days.items()
     )
-    return f'<div class="week">{groups}</div>'
+    note_html = "".join(
+        f'<p class="week-note" data-expires="{esc(n["until"].astimezone(timezone.utc).isoformat())}">'
+        f'{text(n["text"], page_lang)}</p>'
+        for n in (notes or []) if n["audience"] in (page_lang, "both")
+    )
+    return f'{note_html}<div class="week">{groups}</div>'
 
 
 def render_services(site: dict, compact: bool, page_lang: str = "es") -> str:
@@ -234,6 +259,19 @@ def load_events(path: Path, tz: ZoneInfo, now: datetime) -> list[dict]:
         if not EVENT_ID.fullmatch(eid) or eid in seen:
             raise TemplateError(f"{where}: 'id' must be unique, lowercase letters, digits and dashes")
         seen.add(eid)
+        if e.get("audience", "both") not in ("es", "en", "both"):
+            raise TemplateError(f"{where}: 'audience' must be es, en or both")
+        if e.get("image") and (not e["image"].startswith("/assets/img/") or not pick(e.get("image_alt"), "es")):
+            raise TemplateError(f"{where}: 'image' must be under /assets/img/ and needs 'image_alt'")
+        if not pick(e.get("title"), "es"):
+            raise TemplateError(f"{where}: missing 'title'")
+        url = e.get("url", "")
+        if url and not url.startswith(("https://", "/")):
+            raise TemplateError(f"{where}: 'url' must start with https:// or /")
+        if e.get("draft"):  # placeholder with [[blanks]]: no date yet, never expires, no .ics
+            out.append({**e, "id": eid, "start": None, "end": None, "url": url,
+                        "audience": e.get("audience", "both")})
+            continue
         try:
             start = datetime.fromisoformat(e["start"]).replace(tzinfo=tz)
             end = datetime.fromisoformat(e["end"]).replace(tzinfo=tz) if e.get("end") else start + timedelta(hours=2)
@@ -241,18 +279,32 @@ def load_events(path: Path, tz: ZoneInfo, now: datetime) -> list[dict]:
             raise TemplateError(f"{where}: 'start'/'end' must look like 2027-01-23T19:00")
         if end < start:
             raise TemplateError(f"{where}: ends before it starts")
-        if e.get("audience", "both") not in ("es", "en", "both"):
-            raise TemplateError(f"{where}: 'audience' must be es, en or both")
-        if not pick(e.get("title"), "es"):
-            raise TemplateError(f"{where}: missing 'title'")
-        url = e.get("url", "")
-        if url and not url.startswith(("https://", "/")):
-            raise TemplateError(f"{where}: 'url' must start with https:// or /")
         if end < now:
             continue  # already over
         out.append({**e, "id": eid, "start": start, "end": end, "url": url,
                     "audience": e.get("audience", "both")})
-    return sorted(out, key=lambda x: x["start"])
+    far = datetime.max.replace(tzinfo=tz)
+    return sorted(out, key=lambda x: x["start"] or far)
+
+
+def load_schedule_changes(path: Path, tz: ZoneInfo, now: datetime) -> list[dict]:
+    """Notes shown above the week plate (holiday times, a cancelled service) until 'until'."""
+    if not path.exists():
+        return []
+    out = []
+    for i, n in enumerate(json.loads(path.read_text(encoding="utf-8")).get("schedule_changes", [])):
+        where = f"data/events.json schedule_changes #{i + 1}"
+        try:
+            until = datetime.fromisoformat(n["until"]).replace(tzinfo=tz)
+        except (KeyError, ValueError):
+            raise TemplateError(f"{where}: 'until' must look like 2027-01-02T00:00")
+        if not pick(n.get("text"), "es"):
+            raise TemplateError(f"{where}: missing 'text'")
+        if n.get("audience", "both") not in ("es", "en", "both"):
+            raise TemplateError(f"{where}: 'audience' must be es, en or both")
+        if until > now:
+            out.append({**n, "until": until, "audience": n.get("audience", "both")})
+    return out
 
 
 def events_for(events: list, lang: str) -> list:
@@ -263,39 +315,116 @@ def event_page(lang: str) -> str:
     return "/en/events/" if lang == "en" else "/eventos/"
 
 
+def event_when(e: dict, lang: str) -> str:
+    if e["draft"]:
+        return text(e.get("when") or BLANK_WHEN[lang], lang)
+    s, en = e["start"], e["end"]
+    if s.date() == en.date():
+        when = f"{fmt_date(s, lang)} · {fmt_time(s, lang)} – {fmt_time(en, lang)}"
+    else:
+        when = f"{fmt_date(s, lang)}, {fmt_time(s, lang)} – {fmt_date(en, lang)}, {fmt_time(en, lang)}"
+    return f'<time datetime="{esc(s.isoformat())}">{esc(when[0].upper() + when[1:])}</time>'
+
+
+BLANK_WHEN = {"es": "[[Fecha y hora]]", "en": "[[Date and time]]"}
+
+
+def event_links(e: dict, lang: str, extra: str = "") -> str:
+    t = EVENT_TEXT[lang]
+    links = []
+    if not e["draft"]:
+        links.append(f'<a class="link-arrow" href="{event_page(lang)}{esc(e["id"])}.ics" download>{t["add"]}</a>')
+    if e["url"]:
+        ext = ' target="_blank" rel="noopener noreferrer"' if e["url"].startswith("https://") else ""
+        links.append(f'<a class="link-arrow" href="{esc(e["url"])}"{ext}>{t["more"]}</a>')
+    links.append(extra)
+    return "".join(links)
+
+
+def event_flyer(e: dict, lang: str, cls: str) -> str:
+    """The event's flyer, or a marked empty frame when the church hasn't sent one yet."""
+    if e.get("image"):
+        return (f'<figure class="{cls}"><img src="{esc(e["image"])}" alt="{esc(pick(e["image_alt"], lang))}" '
+                f'loading="lazy" decoding="async"></figure>')
+    label = {"es": "Flyer del evento", "en": "Event flyer"}[lang]
+    return photo_slot(label, {"es": "Imagen vertical, 4:5", "en": "Portrait image, 4:5"}[lang], lang, cls)
+
+
+def photo_slot(label: str, hint: str, lang: str, cls: str = "") -> str:
+    """An empty, labelled frame where one of the church's own photos goes."""
+    pending = {"es": "Foto pendiente", "en": "Photo needed"}[lang]
+    return (f'<figure class="photo-slot {cls}"><div class="photo-slot__frame">'
+            f'<span class="photo-slot__tag">{pending}</span>'
+            f'<span class="photo-slot__label">{esc(label)}</span>'
+            f'<span class="photo-slot__hint">{esc(hint)}</span></div></figure>')
+
+
 def render_events(events: list, lang: str) -> str:
     t = EVENT_TEXT[lang]
     items = []
     for e in events_for(events, lang):
-        s, en = e["start"], e["end"]
-        if s.date() == en.date():
-            when = f"{fmt_date(s, lang)} · {fmt_time(s, lang)} – {fmt_time(en, lang)}"
+        e = {**e, "draft": bool(e.get("draft"))}
+        if e["draft"]:
+            stamp, date_block = "", ('<div class="event__date" aria-hidden="true">'
+                                     f'<span class="event__month">{"Fecha" if lang == "es" else "Date"}</span>'
+                                     '<span class="event__day">—</span></div>')
         else:
-            when = f"{fmt_date(s, lang)}, {fmt_time(s, lang)} – {fmt_date(en, lang)}, {fmt_time(en, lang)}"
-        when = when[0].upper() + when[1:]
+            s, en = e["start"], e["end"]
+            stamp = f' data-end="{esc(en.astimezone(timezone.utc).isoformat())}"'
+            date_block = ('<div class="event__date" aria-hidden="true">'
+                          f'<span class="event__month">{esc(MONTHS[lang][s.month - 1][:3])}</span>'
+                          f'<span class="event__day">{s.day}</span></div>')
         parts = [
-            f'<li class="event" data-end="{esc(en.astimezone(timezone.utc).isoformat())}">',
-            '<div class="event__date" aria-hidden="true">'
-            f'<span class="event__month">{esc(MONTHS[lang][s.month - 1][:3])}</span>'
-            f'<span class="event__day">{s.day}</span></div>',
+            f'<li class="event{" event--flyer" if e.get("image") else ""}"{stamp}>', date_block,
             '<div class="event__body">',
-            f'<h3 class="event__title">{esc(pick(e["title"], lang))}</h3>',
-            f'<p class="event__when"><time datetime="{esc(s.isoformat())}">{esc(when)}</time></p>',
+            f'<h3 class="event__title">{text(e["title"], lang)}</h3>',
+            f'<p class="event__when">{event_when(e, lang)}</p>',
         ]
         if e.get("location"):
-            parts.append(f'<p class="event__where">{esc(pick(e["location"], lang))}</p>')
+            parts.append(f'<p class="event__where">{text(e["location"], lang)}</p>')
         if pick(e.get("description"), lang):
-            parts.append(f'<p>{esc(pick(e["description"], lang))}</p>')
-        links = [f'<a class="link-arrow" href="{event_page(lang)}{esc(e["id"])}.ics" download>{t["add"]}</a>']
-        if e["url"]:
-            ext = ' target="_blank" rel="noopener noreferrer"' if e["url"].startswith("https://") else ""
-            links.append(f'<a class="link-arrow" href="{esc(e["url"])}"{ext}>{t["more"]}</a>')
-        parts.append(f'<p class="event__links">{"".join(links)}</p></div></li>')
+            parts.append(f'<p>{text(e["description"], lang)}</p>')
+        links = event_links(e, lang)
+        parts.append((f'<p class="event__links">{links}</p>' if links else "") + "</div>")
+        if e.get("image"):
+            parts.append(event_flyer(e, lang, "event__flyer"))
+        parts.append("</li>")
         items.append("".join(parts))
     hidden = " hidden" if items else ""
     listing = f'<ol class="event-list">{"".join(items)}</ol>' if items else ""
     return (f'<div class="events" data-events>{listing}'
             f'<p class="events__empty" data-events-empty{hidden}>{esc(t["empty"])}</p></div>')
+
+
+NEXT_TEXT = {
+    "es": {"title": "Próximo evento", "all": "Todos los eventos"},
+    "en": {"title": "Coming up", "all": "All events"},
+}
+
+
+def render_next_event(events: list, lang: str) -> str:
+    """Home-page section for the next event, with its flyer. Empty when nothing is planned."""
+    mine = events_for(events, lang)
+    if not mine:
+        return ""
+    e = {**mine[0], "draft": bool(mine[0].get("draft"))}
+    t = NEXT_TEXT[lang]
+    expires = "" if e["draft"] else f' data-expires="{esc(e["end"].astimezone(timezone.utc).isoformat())}"'
+    body = [f'<h3 class="next-event__title">{text(e["title"], lang)}</h3>',
+            f'<p class="next-event__when">{event_when(e, lang)}</p>']
+    if e.get("location"):
+        body.append(f'<p class="next-event__where">{text(e["location"], lang)}</p>')
+    if pick(e.get("description"), lang):
+        body.append(f'<p class="next-event__text">{text(e["description"], lang)}</p>')
+    links = event_links(e, lang)
+    if links:
+        body.append(f'<p class="event__links">{links}</p>')
+    return (f'<section class="section next-event" aria-labelledby="next-event-title"{expires}>'
+            '<div class="container"><header class="section__header section__header--row">'
+            f'<h2 id="next-event-title" class="section__title">{t["title"]}</h2>'
+            f'<a class="link-arrow" href="{event_page(lang)}">{t["all"]}</a></header>'
+            f'<div class="next-event__grid">{event_flyer(e, lang, "next-event__flyer")}'
+            f'<div class="next-event__body">{"".join(body)}</div></div></div></section>')
 
 
 def ics_text(value: str) -> str:
@@ -387,7 +516,15 @@ def render(text: str, ctx: dict, partials: dict, depth: int = 0) -> str:
         if kind == "featured" and len(parts) in (2, 3):
             return render_featured(ctx["media"], parts[1], parts[2:] == ["eager"], ctx["page"]["lang"])
         if name == "services:week":
-            return render_week(ctx["site"], ctx["page"]["lang"])
+            return render_week(ctx["site"], ctx["page"]["lang"], ctx["schedule_changes"])
+        if name == "events:next":
+            return render_next_event(ctx["events"], ctx["page"]["lang"])
+        if kind == "photo" and len(parts) == 2:
+            slot = ctx["photo_slots"].get(parts[1])
+            if not slot:
+                raise TemplateError(f"no photo slot '{parts[1]}' in data/photo-slots.json")
+            lang = ctx["page"]["lang"]
+            return photo_slot(pick(slot["label"], lang), pick(slot.get("hint", ""), lang), lang, slot.get("class", ""))
         if name in ("services", "services:compact"):
             return render_services(ctx["site"], name.endswith(":compact"), ctx["page"]["lang"])
         if name == "events":
@@ -463,6 +600,8 @@ LANG_INFO = {
 def main() -> int:
     site = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
     media = json.loads((DATA / "media.json").read_text(encoding="utf-8"))
+    slots_file = DATA / "photo-slots.json"
+    photo_slots = json.loads(slots_file.read_text(encoding="utf-8")).get("slots", {}) if slots_file.exists() else {}
     partials = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "partials").glob("*.html")}
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     svc = {s["key"]: s for s in site["services"] if s.get("key")}
@@ -471,6 +610,7 @@ def main() -> int:
     events_file = DATA / "events.json"
     try:
         events = load_events(events_file, tz, now) if events_file.exists() else []
+        schedule_changes = load_schedule_changes(events_file, tz, now)
     except TemplateError as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 1
@@ -512,6 +652,8 @@ def main() -> int:
                 "svc": svc,
                 "media": media,
                 "events": events,
+                "schedule_changes": schedule_changes,
+                "photo_slots": photo_slots,
                 "page": {**meta, "path": path, "lang": lang, "locale": info["locale"],
                          "skip": info["skip"], "home": page_path(lang, "index"),
                          "favicon": info["favicon"], "touch_icon": info["touch_icon"],
@@ -541,6 +683,8 @@ def main() -> int:
         folder = DIST / event_page(lang).strip("/")
         folder.mkdir(parents=True, exist_ok=True)
         for e in events_for(events, lang):
+            if e.get("draft"):
+                continue
             (folder / f"{e['id']}.ics").write_bytes(render_ics(e, lang, site, now).encode("utf-8"))
 
     # Old WordPress URLs -> new pages (GitHub Pages has no server redirects).
